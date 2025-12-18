@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foydalanuvchi Paneli</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffc5c5 0%, #ff9a9a 100%);
+            min-height: 100vh;
+        }
+
+        /* Login */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffe0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar-header {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .user-avatar-header img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-left h1 {
+            color: #333;
+            font-size: 22px;
+        }
+
+        .header-left p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-header {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-profile { background: #3b82f6; color: white; }
+        .btn-logout { background: #ef4444; color: white; }
+
+        .btn-header:hover {
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Tabs */
+        .tabs {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: #f5f5f5;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: 700;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-avatar img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .category-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: #6b7280;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .directions-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .direction-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .direction-card h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            margin-top: 15px;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 40px;
+            background: white;
+            border: 3px dashed #cbd5e1;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-input-label:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+
+        .file-icon {
+            font-size: 48px;
+        }
+
+        .file-text {
+            text-align: center;
+        }
+
+        .file-text p {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .file-text span {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .selected-file {
+            margin-top: 10px;
+            padding: 10px;
+            background: #e0f2fe;
+            border-radius: 8px;
+            color: #0369a1;
+            font-size: 14px;
+        }
+
+        .btn-upload {
+            margin-top: 15px;
+            padding: 12px 24px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .btn-upload:hover {
+            background: #059669;
+        }
+
+        /* Files List */
+        .files-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .file-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .file-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .file-info h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .file-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .meta-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-section { background: #dbeafe; color: #1e40af; }
+        .badge-direction { background: #fef3c7; color: #92400e; }
+        .badge-date { background: #e0f7fa; color: #0288d1; }
+
+        .file-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-new { background: #fef3c7; color: #92400e; }
+        .status-viewed { background: #dbeafe; color: #1e40af; }
+        .status-accepted { background: #d1fae5; color: #065f46; }
+        .status-rejected { background: #fee2e2; color: #991b1b; }
+
+        .file-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .file-details p {
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .rejection-box {
+            background: #fee2e2;
+            border: 2px solid #fca5a5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .rejection-box p {
+            color: #991b1b;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .rejection-box span {
+            color: #7f1d1d;
+        }
+
+        .file-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-delete {
+            padding: 10px 20px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .hidden { display: none; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            /* Header */
+            .header {
+                padding: 15px 20px;
+                margin: 10px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-left h1 {
+                font-size: 18px;
+            }
+
+            .header-right {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn-header {
+                width: 100%;
+            }
+
+            /* Container */
+            .container {
+                padding: 10px;
+            }
+
+            /* Tabs */
+            .tabs {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .tab {
+                width: 100%;
+                padding: 10px;
+            }
+
+            /* Profile */
+            .profile-section {
+                padding: 20px;
+            }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+
+            /* Categories */
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            /* Upload Section */
+            .upload-section {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .file-input-label {
+                padding: 30px 20px;
+            }
+
+            .file-icon {
+                font-size: 36px;
+            }
+
+            /* File Card */
+            .file-card {
+                padding: 15px;
+            }
+
+            .file-card-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .file-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .file-actions {
+                flex-direction: column;
+            }
+
+            .file-actions button {
+                width: 100%;
+            }
+
+            /* Login */
+            .login-box {
+                padding: 25px;
+            }
+
+            /* Form */
+            .form-group input, 
+            .form-group textarea, 
+            .form-group select {
+                font-size: 16px; /* iOS zoom fix */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-left h1 {
+                font-size: 16px;
+            }
+
+            .header-left p {
+                font-size: 12px;
+            }
+
+            .user-avatar-header {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .category-card {
+                padding: 20px;
+            }
+
+            .category-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .file-info h3 {
+                font-size: 16px;
+            }
+
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+            @media (max-width: 480px) {
+            .header-left h1 {
+                font-size: 16px;
+            }
+
+            .header-left p {
+                font-size: 12px;
+            }
+
+            .user-avatar-header {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .category-card {
+                padding: 20px;
+            }
+
+            .category-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 18px;
+            }
+
+            .file-info h3 {
+                font-size: 16px;
+            }
+
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <h2>👤 Foydalanuvchi Paneli</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Login</label>
+                    <input type="text" id="loginInput" required>
+                </div>
+                <div class="form-group">
+                    <label>Parol</label>
+                    <input type="password" id="passwordInput" required>
+                </div>
+                <button type="submit" class="btn">Kirish</button>
+                <div class="error" id="loginError"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="header">
+            <div class="header-left">
+                <div class="user-avatar-header" id="headerAvatar"></div>
+                <div class="header-info">
+                    <h1 id="headerTitle"></h1>
+                    <p id="headerSubtitle"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn-header btn-profile" onclick="showTab('profile')">👤 Profil</button>
+                <button class="btn-header btn-logout" onclick="logout()">🚪 Chiqish</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('categories')">📂 Bo'limlar</button>
+                <button class="tab" onclick="showTab('files')">📁 Mening fayllarim</button>
+                <button class="tab" onclick="showTab('profile')">👤 Profil</button>
+            </div>
+
+            <!-- Categories View -->
+            <div id="categoriesView">
+                <div class="categories-grid" id="categoriesGrid"></div>
+            </div>
+
+            <!-- Upload Section -->
+            <div id="uploadView" class="hidden">
+                <button class="back-btn" onclick="backToCategories()">← Orqaga</button>
+                <div class="upload-section">
+                    <h2 class="section-title" id="sectionTitle"></h2>
+                    <div class="directions-grid" id="directionsGrid"></div>
+                </div>
+            </div>
+
+            <!-- Profile View -->
+            <div id="profileView" class="hidden">
+                <div class="profile-section">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar"></div>
+                        <h2 id="profileName"></h2>
+                        <p id="profileLogin"></p>
+                    </div>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label>Ism</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Familiya</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Profil rasmi</label>
+                            <input type="file" id="profileImage" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn">💾 Saqlash</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Files View -->
+            <div id="filesView" class="hidden">
+                <div class="files-grid" id="myFilesGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+        const API_URL = `${API_BASE}/api`;
+        let token = localStorage.getItem('userToken');
+        let currentUser = null;
+        let currentSection = 1;
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const login = document.getElementById('loginInput').value;
+            const password = document.getElementById('passwordInput').value;
+
+            try {
+                const res = await fetch(`${API_URL}/user/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ login, password })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    token = data.token;
+                    localStorage.setItem('userToken', token);
+                    localStorage.setItem('userId', data.userId);
+                    document.getElementById('loginContainer').style.display = 'none';
+                    document.getElementById('dashboard').style.display = 'block';
+                    await loadProfile();
+                    loadCategories();
+                } else {
+                    document.getElementById('loginError').textContent = data.error;
+                }
+            } catch (err) {
+                document.getElementById('loginError').textContent = 'Server bilan bog\'lanishda xato';
+            }
+        });
+
+        // Load Profile
+        async function loadProfile() {
+            try {
+                const res = await fetch(`${API_URL}/user/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                currentUser = await res.json();
+                
+                const initials = currentUser.firstName[0] + currentUser.lastName[0];
+                const fullName = `${currentUser.firstName} ${currentUser.lastName}`;
+                
+                // Update header
+                const headerAvatarEl = document.getElementById('headerAvatar');
+                if (currentUser.profileImage) {
+                    headerAvatarEl.innerHTML = `<img src="${API_BASE}${currentUser.profileImage}">`;
+                } else {
+                    headerAvatarEl.textContent = initials;
+                }
+                
+                document.getElementById('headerTitle').textContent = fullName;
+                document.getElementById('headerSubtitle').textContent = currentUser.login;
+                
+                // Update profile page
+                document.getElementById('profileName').textContent = fullName;
+                document.getElementById('profileLogin').textContent = `Login: ${currentUser.login}`;
+                document.getElementById('firstName').value = currentUser.firstName;
+                document.getElementById('lastName').value = currentUser.lastName;
+                
+                const profileAvatarEl = document.getElementById('profileAvatar');
+                if (currentUser.profileImage) {
+                    profileAvatarEl.innerHTML = `<img src="${API_BASE}${currentUser.profileImage}">`;
+                } else {
+                    profileAvatarEl.textContent = initials;
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Update Profile
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('firstName', document.getElementById('firstName').value);
+            formData.append('lastName', document.getElementById('lastName').value);
+            
+            const fileInput = document.getElementById('profileImage');
+            if (fileInput.files[0]) {
+                formData.append('profileImage', fileInput.files[0]);
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/user/profile`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+
+                if (res.ok) {
+                    alert('✅ Profil yangilandi!');
+                    await loadProfile();
+                } else {
+                    alert('❌ Xatolik yuz berdi');
+                }
+            } catch (err) {
+                alert('Xatolik yuz berdi');
+            }
+        });
+
+        // Load Categories
+        function loadCategories() {
+            const categories = [
+                { id: 1, name: 'I. Normativ-huquqiy va ichki hujjatlardan xabardorligi hamda talabalarning darsdan tashqari vaqtlarini samarali tashkil etish', icon: '📋', description: '2 ta yo\'nalish mavjud' },
+                { id: 2, name: 'II. Talabalarning darsdan tashqari vaqtlarini samarali tashkil etish', icon: '⏰', description: '4 ta yo\'nalish mavjud' },
+                { id: 3, name: 'III. Maʼnaviy-maʼrifiy tadbirlar, tanlovlar, festivallar va olimpiadalarni targʻib qilish hamda talabalarni jalb qilishdagi faolligi', icon: '🎭', description: '3 ta yo\'nalish mavjud' },
+                { id: 4, name: 'IV. Huquqbuzarlik, giyohvandlik va jinoyatchilikning oldini olish hamda talabalarni profilaktik tadbirlarga jalb qilishdagi faolligi', icon: '🛡️', description: '3 ta yo\'nalish mavjud' },
+                { id: 5, name: 'V. Talabalarni turar joy bilan taʼminlash va ularning holidan xabar olish holati', icon: '🏠', description: '3 ta yo\'nalish mavjud' },
+                { id: 6, name: 'VI. Mahalla va ota-onalar bilan hamkorligi hamda ijtimoiy himoyaga muhtoj talabalar bilan ishlashdagi faolligi', icon: '🤝', description: '3 ta yo\'nalish mavjud' }
+            ];
+            
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = categories.map(cat => `
+                <div class="category-card" onclick="showCategory(${cat.id}, '${cat.name}')">
+                    <div class="category-icon">${cat.icon}</div>
+                    <h3>${cat.name}</h3>
+                    <p style="color: #666;">${cat.description}</p>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryName(sectionId) {
+            const categories = {
+                1: 'I. Normativ-huquqiy va ichki hujjatlardan xabardorligi',
+                2: 'II. Talabalarning darsdan tashqari vaqtlarini samarali tashkil etish',
+                3: 'III. Maʼnaviy-maʼrifiy tadbirlar, tanlovlar, festivallar',
+                4: 'IV. Huquqbuzarlik, giyohvandlik va jinoyatchilikning oldini olish',
+                5: 'V. Talabalarni turar joy bilan taʼminlash',
+                6: 'VI. Mahalla va ota-onalar bilan hamkorligi'
+            };
+            return categories[sectionId] || `Bo'lim ${sectionId}`;
+        }
+
+        function getDirectionName(sectionId, directionId) {
+            const directions = {
+                1: {
+                    1: 'a) tyutorning amaldagi qonunchilik hujjatlari, oliy taʼlim tashkilotining "Odob-axloq kodeksi", ichki tartib-qoidalari va boshqa ichki hujjatlaridan xabardorligi',
+                    2: 'b) talabalarga amaldagi qonunchilik hujjatlari, oliy taʼlim tashkilotining "Odob-axloq kodeksi", ichki tartib-qoidalari va boshqa ichki hujjatlarining tanishtirilganligi hamda ularni jalb qilinganligi'
+                },
+                2: {
+                    1: 'a) mavjud toʻgaraklar, Axborot resurs markazi haqida talabalarga maʼlumot berilganligi hamda ularni jalb etilganligi',
+                    2: 'b) talabalarning shaxsiy va kasbiy qiziqishlarini rivojlantirishga qaratilgan yakka va jamoaviy maslahatlar berilganligi',
+                    3: 'c) talabalarni oliy taʼlim tashkiloti yaqinida joylashgan adabiyot, sport, sanʼat, madaniyat va kasbga yoʻnaltiruvchi toʻgaraklarga jalb etilganligi',
+                    4: 'd) talabalarning teatr, muzey va boshqa koʻngilochar maskanlarga tashriflarini tashkil etilganligi'
+                },
+                3: {
+                    1: 'a) madaniy, ilmiy-ijodiy, sport va boshqa maʼnaviy-maʼrifiy tadbirlar (uchrashuv, davra suhbatlari)dagi faolligi va tashabbusi',
+                    2: 'b) milliy bayramlar, muhim sana va tarixiy xotira kunlari munosabati bilan tashkil etilgan bayram tadbirlaridagi faolligi va tashabbusi',
+                    3: 'c) tanlovlar, festivallar va olimpiadalarni targʻib qilish hamda talabalarni jalb qilishdagi faolligi'
+                },
+                4: {
+                    1: 'a) korrupsiya, giyohvandlik, psixotrop moddalar isteʼmoli, odam savdosi va boshqa illatlarni oldini olish boʻyicha targʻibot-tashviqot ishlari olib borilganligi',
+                    2: 'b) talabalarni huquqbuzarlik, giyohvandlik va jinoyatchilikni oldini olish tadbirlarida ishtirokini taʼminlaganligi',
+                    3: 'c) huquqbuzarlik, intizomsizlik yoki boshqa illatlarga moyil talabalar bilan doimiy tushuntirish ishlarini olib borganligi'
+                },
+                5: {
+                    1: 'a) talabalar turar joyida, ijarada, xususiy yoki yaqin qarindoshlarining uyida yashovchi talabalar haqida maʼlumotlar shakllantirilganligi va yangilab borilganligi',
+                    2: 'b) oʻquv yili davomida ijara xonadonlari bazasini (zaxira uchun) shakllantirilganligi',
+                    3: 'c) talabalar turar joyida, ijarada, xususiy yoki yaqin qarindoshlarining uyida yashovchi talabalar holidan xabar olinganligi hamda mavjud muammolar bartaraf etilganligi yoki masala yuzasidan masʼullarga axborot kiritilganligi'
+                },
+                6: {
+                    1: 'a) ota-onalar bilan aloqa oʻrnatilganligi, ota-onalar yigʻilishlarini (onlayn yoki oflayn) tashkil etilganligi va muammoli talabalar bilan ishlash holati',
+                    2: 'b) mahalla, profilaktika inspektori va jamoatchilik bilan hamkorlikdagi tashabbusi va faolligi',
+                    3: 'c) ijtimoiy himoyaga muhtoj va ehtiyojmand talabalar bilan ishlash holati'
+                }
+            };
+            return directions[sectionId]?.[directionId] || `Yo'nalish ${directionId}`;
+        }
+
+        // Show Category
+        function showCategory(id, name) {
+            currentSection = id;
+            document.getElementById('categoriesView').classList.add('hidden');
+            document.getElementById('uploadView').classList.remove('hidden');
+            document.getElementById('sectionTitle').textContent = name;
+            
+            let directions = [];
+            if (id === 1) {
+                directions = [
+                    { id: 1, name: 'a) tyutorning amaldagi qonunchilik hujjatlari, oliy taʼlim tashkilotining “Odob-axloq kodeksi”, ichki tartib-qoidalari va boshqa ichki hujjatlaridan xabardorligi', desc: 'Tyutorning amaldagi qonunchilik hujjatlari va ichki tartib-qoidalaridan xabardorligi' },
+                    { id: 2, name: 'b) talabalarga amaldagi qonunchilik hujjatlari, oliy taʼlim tashkilotining “Odob-axloq kodeksi”, ichki tartib-qoidalari va boshqa ichki hujjatlarining tanishtirilganligi', desc: 'Talabalarga qonunchilik hujjatlari, Odob-axloq kodeksi va ichki tartib-qoidalarini tanishtirish' }
+                ];
+            } else if (id === 2) {
+                directions = [
+                    { id: 1, name: 'a) mavjud toʻgaraklar, Axborot resurs markazi haqida talabalarga maʼlumot berilganligi hamda ularni jalb qilinganligi', desc: 'Mavjud to\'garaklar, Axborot resurs markazi haqida ma\'lumot berish' },
+                    { id: 2, name: 'b) talabalarning shaxsiy va kasbiy qiziqishlarini rivojlantirishga qaratilgan yakka va jamoaviy maslahatlar berilganligi', desc: 'Talabalarning shaxsiy va kasbiy qiziqishlarini rivojlantirishga qaratilgan maslahatlar' },
+                    { id: 3, name: 'c) talabalarni oliy taʼlim tashkiloti yaqinida joylashgan adabiyot, sport, sanʼat, madaniyat va kasbga yoʻnaltiruvchi toʻgaraklarga jalb etilganligi', desc: 'Adabiyot, sport, san\'at va kasbga yo\'naltiruvchi to\'garaklarga jalb etish' },
+                    { id: 4, name: 'd) talabalarning teatr, muzey va boshqa koʻngilochar maskanlarga tashriflarini tashkil etilganligi.', desc: 'Teatr, muzey va boshqa ko\'ngilochar maskanlarga tashriflarni tashkil etish' }
+                ];
+            } else if (id === 3) {
+                directions = [
+                    { id: 1, name: 'a) madaniy, ilmiy-ijodiy, sport va boshqa maʼnaviy-maʼrifiy tadbirlar (uchrashuv, davra suhbatlari)dagi faolligi va tashabbusi;', desc: 'Madaniy, ilmiy-ijodiy, sport va boshqa ma\'naviy-ma\'rifiy tadbirlardagi faollik' },
+                    { id: 2, name: 'b) milliy bayramlar, muhim sana va tarixiy xotira kunlari munosabati bilan tashkil etilgan bayram tadbirlaridagi faolligi va tashabbusi', desc: 'Milliy bayramlar, muhim sana va tarixiy xotira kunlari tadbirlari' },
+                    { id: 3, name: 'c) tanlovlar, festivallar va olimpiadalarni targʻib qilish hamda talabalarni jalb qilishdagi faolligi.', desc: 'Tanlovlar, festivallar va olimpiadalarni targ\'ib qilish va talabalarni jalb qilish' }
+                ];
+            } else if (id === 4) {
+                directions = [
+                    { id: 1, name: 'a) korrupsiya, giyohvandlik, psixotrop moddalar isteʼmoli, odam savdosi va boshqa illatlarni oldini olish boʻyicha targʻibot-tashviqot ishlari olib borilganligi', desc: 'Korrupsiya, giyohvandlik, psixotrop moddalar va boshqa illatlarni oldini olish' },
+                    { id: 2, name: 'b) talabalarni huquqbuzarlik, giyohvandlik va jinoyatchilikni oldini olish tadbirlarida ishtirokini taʼminlaganligi;', desc: 'Huquqbuzarlik, giyohvandlik va jinoyatchilikni oldini olish tadbirlarida ishtirok' },
+                    { id: 3, name: 'c) huquqbuzarlik, intizomsizlik yoki boshqa illatlarga moyil talabalar bilan doimiy tushuntirish ishlarini olib borganligi', desc: 'Huquqbuzarlik yoki boshqa illatlarga moyil talabalar bilan doimiy tushuntirish ishlari' }
+                ];
+            } else if (id === 5) {
+                directions = [
+                    { id: 1, name: 'a) talabalar turar joyida, ijarada, xususiy yoki yaqin qarindoshlarining uyida yashovchi talabalar haqida maʼlumotlar shakllantirilganligi va yangilab borilganligi', desc: 'Turar joyda, ijarada yoki qarindoshlar uyida yashovchi talabalar haqida ma\'lumotlar bazasi' },
+                    { id: 2, name: 'b) oʻquv yili davomida ijara xonadonlari bazasini (zaxira uchun) shakllantirilganligi', desc: 'O\'quv yili davomida ijara xonadonlari bazasini (zaxira uchun) shakllantirish' },
+                    { id: 3, name: 'c) talabalar turar joyida, ijarada, xususiy yoki yaqin qarindoshlarining uyida yashovchi talabalar holidan xabar olinganligi hamda mavjud muammolar bartaraf etilganligi yoki masala yuzasidan masʼullarga axborot kiritilganligi', desc: 'Talabalar holidan xabar olish va mavjud muammolarni bartaraf etish' }
+                ];
+            } else if (id === 6) {
+                directions = [
+                    { id: 1, name: 'a) ota-onalar bilan aloqa oʻrnatilganligi, ota-onalar yigʻilishlarini (onlayn yoki oflayn) tashkil etilganligi va muammoli talabalar bilan ishlash holati', desc: 'Ota-onalar bilan aloqa, yig\'ilishlar tashkil etish va muammoli talabalar bilan ishlash' },
+                    { id: 2, name: 'b) mahalla, profilaktika inspektori va jamoatchilik bilan hamkorlikdagi tashabbusi va faolligi', desc: 'Mahalla, profilaktika inspektori va jamoatchilik bilan hamkorlik' },
+                    { id: 3, name: 'c) ijtimoiy himoyaga muhtoj va ehtiyojmand talabalar bilan ishlash holati', desc: 'Ijtimoiy himoyaga muhtoj va ehtiyojmand talabalar bilan ishlash' }
+                ];
+            }
+
+            const grid = document.getElementById('directionsGrid');
+            grid.innerHTML = directions.map(dir => `
+                <div class="direction-card">
+                    <h4>📌 ${dir.name}</h4>
+                    <form onsubmit="uploadFile(event, ${currentSection}, ${dir.id})">
+                        <div class="form-group">
+                            <label>💬 Izoh qo'shish</label>
+                            <textarea id="desc-${currentSection}-${dir.id}" required rows="3" placeholder="Bu yerga izoh yozing... (Admin ko'radi)"></textarea>
+                        </div>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="file-${currentSection}-${dir.id}" required onchange="showFileName(${currentSection}, ${dir.id})">
+                            <label for="file-${currentSection}-${dir.id}" class="file-input-label">
+                                <div class="file-icon">📄</div>
+                                <div class="file-text">
+                                    <p>PDF fayllarni yuklash uchun bosing</p>
+                                    <span>Faqat PDF formatdagi fayllar qabul qilinadi</span>
+                                </div>
+                            </label>
+                            <div id="filename-${currentSection}-${dir.id}" class="selected-file hidden"></div>
+                        </div>
+                        <button type="submit" class="btn-upload">⬆️ Yuklash</button>
+                    </form>
+                </div>
+            `).join('');
+        }
+
+        // Show file name
+        function showFileName(section, direction) {
+            const fileInput = document.getElementById(`file-${section}-${direction}`);
+            const filenameDiv = document.getElementById(`filename-${section}-${direction}`);
+            
+            if (fileInput.files[0]) {
+                filenameDiv.textContent = `✅ Tanlandi: ${fileInput.files[0].name}`;
+                filenameDiv.classList.remove('hidden');
+            }
+        }
+
+        // Upload File
+        async function uploadFile(e, section, direction) {
+            e.preventDefault();
+            
+            const formData = new FormData();
+            formData.append('section', section);
+            formData.append('direction', direction);
+            formData.append('description', document.getElementById(`desc-${section}-${direction}`).value);
+            formData.append('file', document.getElementById(`file-${section}-${direction}`).files[0]);
+
+            try {
+                const res = await fetch(`${API_URL}/user/files`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+
+                if (res.ok) {
+                    alert('✅ Fayl muvaffaqiyatli yuklandi!');
+                    e.target.reset();
+                    document.getElementById(`filename-${section}-${direction}`).classList.add('hidden');
+                } else {
+                    const data = await res.json();
+                    alert('❌ Xatolik: ' + (data.error || 'Fayl yuklanmadi'));
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // Load My Files  
+        async function loadMyFiles() {
+            try {
+                const userId = localStorage.getItem('userId');
+                console.log('[v0] loadMyFiles - userId from localStorage:', userId);
+                console.log('[v0] loadMyFiles - API_BASE:', API_BASE);
+                console.log('[v0] loadMyFiles - API_URL:', API_URL);
+                
+                if (!userId) {
+                    alert('Iltimos, tizimga qayta kiring');
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                const endpoint = `${API_URL}/user/files`;
+                console.log('[v0] loadMyFiles - fetching from:', endpoint);
+                
+                const response = await fetch(endpoint, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                console.log('[v0] loadMyFiles - response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`Server xatosi: ${response.status}`);
+                }
+                
+                const files = await response.json();
+                console.log('[v0] loadMyFiles - files received:', files);
+                
+                const grid = document.getElementById('myFilesGrid');
+                
+                if (files.length === 0) {
+                    grid.innerHTML = '<p style="text-align: center; color: #666;">Hali hech qanday fayl yuklanmagan</p>';
+                    return;
+                }
+
+                grid.innerHTML = files.map(file => {
+                    const statusText = {
+                        'new': 'Kutilmoqda',
+                        'viewed': 'Ko\'rib chiqilmoqda',
+                        'accepted': 'Qabul qilindi',
+                        'rejected': 'Rad etildi'
+                    };
+                    
+                    const statusClass = `status-${file.status}`;
+                    
+                    return `
+                        <div class="file-card">
+                            <div class="file-card-header">
+                                <div class="file-info">
+                                    <h3>📄 ${file.filename}</h3>
+                                    <div class="file-meta">
+                                        <span class="meta-badge badge-section">${getCategoryName(file.section)}</span>
+                                        <span class="meta-badge badge-direction">${getDirectionName(file.section, file.direction)}</span>
+                                    </div>
+                                </div>
+                                <div class="file-status ${statusClass}">${statusText[file.status]}</div>
+                            </div>
+                            <div class="file-details">
+                                <p><strong>💬 Izoh:</strong> ${file.description}</p>
+                                <p><strong>📅 Yuklangan:</strong> ${new Date(file.uploadedAt).toLocaleString('uz')}</p>
+                            </div>
+                            ${file.rejectionReason ? `
+                                <div class="rejection-box">
+                                    <p>❌ Rad etish sababi:</p>
+                                    <span>${file.rejectionReason}</span>
+                                </div>
+                            ` : ''}
+                            ${file.status === 'new' || file.status === 'rejected' ? `
+                                <div class="file-actions">
+                                    <button class="btn-delete" onclick="deleteFile('${file._id}')">🗑️ O'chirish</button>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('[v0] Fayllarni yuklashda xatolik:', error);
+                alert('Fayllarni yuklashda xatolik yuz berdi');
+            }
+        }
+
+        // Delete File
+        async function deleteFile(fileId) {
+            if (!confirm('Faylni o\'chirmoqchimisiz?')) return;
+            
+            try {
+                const res = await fetch(`${API_URL}/user/files/${fileId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (res.ok) {
+                    alert('✅ Fayl o\'chirildi');
+                    await loadMyFiles();
+                } else {
+                    alert('❌ Xatolik yuz berdi');
+                }
+            } catch (err) {
+                alert('Xatolik yuz berdi');
+            }
+        }
+
+        // Show Tab
+        function showTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('categoriesView').classList.toggle('hidden', tab !== 'categories');
+            document.getElementById('uploadView').classList.add('hidden');
+            document.getElementById('profileView').classList.toggle('hidden', tab !== 'profile');
+            document.getElementById('filesView').classList.toggle('hidden', tab !== 'files');
+            
+            if (tab === 'files') loadMyFiles();
+        }
+
+        // Back to Categories
+        function backToCategories() {
+            document.getElementById('uploadView').classList.add('hidden');
+            document.getElementById('categoriesView').classList.remove('hidden');
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Tizimdan chiqmoqchimisiz?')) {
+                localStorage.removeItem('userToken');
+                localStorage.removeItem('userId');
+                location.reload();
+            }
+        }
+
+        // Check if logged in
+        if (token) {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadProfile();
+            loadCategories();
+        }
+    </script>
+</body>
+</html>
